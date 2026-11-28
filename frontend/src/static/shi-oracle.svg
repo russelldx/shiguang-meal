@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- 甲骨文「食」：上方尖顶盖，中间盛器（腹中一横），下方双足 -->
+  <g fill="none" stroke="#2B2622" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 84 C 92 58, 110 40, 128 28 C 146 40, 164 58, 182 84 Z" stroke-width="15"/>
+    <path d="M128 108 C 146 122, 159 136, 159 152 C 159 169, 145 184, 128 198 C 111 184, 97 169, 97 152 C 97 136, 110 122, 128 108 Z" stroke-width="14"/>
+    <path d="M105 152 C 120 148, 138 155, 151 151" stroke-width="11"/>
+    <path d="M119 195 L108 228" stroke-width="13"/>
+    <path d="M137 195 L148 228" stroke-width="13"/>
+  </g>
+</svg>

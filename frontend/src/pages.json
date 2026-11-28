@@ -1,0 +1,119 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/recommend/recommend",
+      "style": {
+        "navigationBarTitleText": "吃什么",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/records/records",
+      "style": {
+        "navigationBarTitleText": "吃了什么",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/stats/stats",
+      "style": {
+        "navigationBarTitleText": "每日数据",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/edit/edit",
+      "style": {
+        "navigationBarTitleText": "记一餐",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/chat/chat",
+      "style": {
+        "navigationBarTitleText": "问问食光",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/theme/theme",
+      "style": {
+        "navigationBarTitleText": "主题与外观",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/catalog/catalog",
+      "style": {
+        "navigationBarTitleText": "食品库",
+        "navigationBarBackgroundColor": "#F7F4EE",
+        "navigationBarTextStyle": "black"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "食光",
+    "navigationBarBackgroundColor": "#F7F4EE",
+    "backgroundColor": "#F7F4EE",
+    "navigationBarShadow": "none"
+  },
+  "tabBar": {
+    "color": "#8A8177",
+    "selectedColor": "#A9542F",
+    "backgroundColor": "#F7F4EE",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "吃什么"
+      },
+      {
+        "pagePath": "pages/catalog/catalog",
+        "text": "食品库"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "问问食光"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  }
+}

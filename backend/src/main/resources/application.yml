@@ -1,0 +1,143 @@
+server:
+  port: 8080
+  shutdown: graceful
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: shiguang-meal
+  config:
+    import:
+      - optional:file:./config/application-secret.yml
+      - optional:file:./backend/config/application-secret.yml
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/shiguang?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USER:shiguang}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 3s
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 1
+  cache:
+    type: redis
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  ai:
+    deepseek:
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.6
+          max-tokens: 1600
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: satoken
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+  packages-to-scan: com.shiguang.controller
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+  swagger:
+    enabled: true
+  weather:
+    province: 四川
+    city: 成都
+  search:
+    base-url: https://api.firecrawl.dev
+    firecrawl-key: ${FIRECRAWL_API_KEY:}
+    enabled: true
+  ai:
+    enabled: ${APP_AI_ENABLED:true}
+    provider-name: DeepSeek
+    rate-limit-per-minute: 20
+    max-candidates: 40
+    memory:
+      default-limit: 400000
+      min-limit: 1000
+      max-limit: 400000
+      inject-limit: 100000
+      load-limit: 2000
+      min-recent: 2
+      message-chars: 500
+      brief-lines: 8
+      brief-line-chars: 40
+      recent-share: 0.7
+  agent:
+    conversation-keep-days: 30
+    conversation-list-limit: 50
+    max-tool-calls: 6
+    sensitive-words-path: classpath:guard/sensitive-words.txt
+    max-write-text-chars: 200
+  demo:
+    username: demo
+    password: demo123456
+    nickname: 人间值得
+
+logging:
+  level:
+    root: info
+    com.shiguang: info
+    org.springframework.ai: warn
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
